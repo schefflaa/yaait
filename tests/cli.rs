@@ -575,22 +575,21 @@ fn litellm_without_a_budget_shows_spend_in_human_and_json_usage() {
                 for (id, value) in [("litellm-personal", 2.0), ("litellm-work", 3.5)] {
                     let tracker = trackers.iter().find(|t| t["id"] == id).unwrap();
                     let metrics = tracker["metrics"].as_array().unwrap();
-                    assert_eq!(metrics.len(), if details { 2 } else { 1 });
-                    let spend = &metrics[0];
-                    assert_eq!(spend["id"], "spend");
+                    assert_eq!(metrics.len(), if details { 3 } else { 1 });
+                    let spend = metrics.iter().find(|m| m["id"] == "month-spend").unwrap();
                     assert_eq!(spend["tier"], "primary");
                     assert_eq!(spend["value"], value);
-                    assert_eq!(spend["period"], "30d");
+                    assert_eq!(spend["period"], "month");
                     assert!(spend.get("limit").is_none());
                     assert!(spend.get("remaining").is_none());
                 }
             } else {
                 assert!(
-                    stdout.contains("litellm-personal:\n    Spend: $2.00"),
+                    stdout.contains("litellm-personal:\n    Spend this month: $2.00"),
                     "{stdout}"
                 );
                 assert!(
-                    stdout.contains("litellm-work:\n    Spend: $3.50"),
+                    stdout.contains("litellm-work:\n    Spend this month: $3.50"),
                     "{stdout}"
                 );
                 assert_eq!(stdout.contains("Total tokens:"), details);

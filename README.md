@@ -26,8 +26,9 @@ budget, even when the proxy blocks usage endpoints. Amounts are included when
 available; reset times and detailed counters remain unknown.
 
 When LiteLLM provides no recognized key or user budget, `yaait usage` shows
-reported spend for the configured reporting window instead. Token and request
-counts remain available with `--details`; remaining budget stays unknown.
+spend since the start of the calendar month, falling back to reported spend for
+the configured reporting window if the monthly total is unavailable. Token and
+request counts remain available with `--details`; remaining budget stays unknown.
 
 ## Supported providers
 
